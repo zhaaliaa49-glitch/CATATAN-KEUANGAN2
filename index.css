@@ -1,0 +1,413 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --app-bg: #09090b;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --accent: #ff6b6b;
+    --accent-glow: rgba(255, 107, 107, 0.4);
+    --income-color: #22c55e;
+    --setoran-color: #3b82f6;
+    --naget-color: #f59e0b;
+    --card-bg: rgba(24, 24, 27, 0.6);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --danger: #ef4444;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--app-bg);
+    color: var(--text-primary);
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.immersive-app.citul-theme {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 107, 107, 0.08), transparent 70%);
+}
+
+.finance-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent), #ee5253);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    color: white;
+    font-size: 1.2rem;
+}
+
+.brand h1 { font-size: 1.1rem; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+.brand .subtitle { font-size: 0.75rem; color: var(--text-secondary); font-weight: 500; }
+
+.summary-pills { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: nowrap; 
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.summary-pills::-webkit-scrollbar { display: none; }
+
+.pill {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+    flex-shrink: 0;
+}
+.pill.success { border-color: rgba(34, 197, 94, 0.2); }
+.pill.danger { border-color: rgba(239, 68, 68, 0.2); }
+.pill .label { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.pill .value { font-size: 0.9rem; font-weight: 700; color: #fff; }
+.pill.success .value { color: var(--income-color); }
+.pill.danger .value { color: var(--danger); }
+
+.finance-layout {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 160px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.quick-actions button {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    touch-action: manipulation;
+}
+
+.quick-actions button:active { transform: scale(0.95); }
+.quick-actions .setoran-btn { border-color: var(--setoran-color); color: var(--setoran-color); }
+.quick-actions .naget-btn { border-color: var(--naget-color); color: var(--naget-color); }
+
+.ledger-table-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow-x: auto;
+    backdrop-filter: blur(20px);
+    -webkit-overflow-scrolling: touch;
+}
+
+.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 850px; /* Reduced min-width to allow better horizontal scroll on smaller phones */
+}
+
+.ledger-table th {
+    background: rgba(255,255,255,0.02);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.ledger-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.ledger-table tr:hover { background: rgba(255,255,255,0.02); }
+
+.ledger-table .date-col { display: flex; flex-direction: column; }
+.day-tag { font-weight: 700; font-size: 0.75rem; }
+.date-sub { font-size: 0.6rem; color: var(--text-secondary); }
+
+.name-col { font-weight: 600; color: #fff; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.total-cell { font-weight: 700; color: var(--income-color); }
+.setoran-cell { font-weight: 700; color: var(--setoran-color); }
+
+.status-btn {
+    padding: 8px 0;
+    border-radius: 8px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    width: 95px;
+    text-align: center;
+}
+
+.status-btn.sudah {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--income-color);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.status-btn.belum {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.sign-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.65rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.sign-btn.signed {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid var(--income-color);
+    color: var(--income-color);
+    font-weight: 700;
+}
+
+.action-cells {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.edit-mini, .delete-mini {
+    padding: 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.edit-mini:active, .delete-mini:active { background: rgba(255,255,255,0.1); }
+
+.edit-mini {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.edit-mini:hover { opacity: 1; color: var(--setoran-color); }
+
+.delete-mini {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.4;
+}
+.delete-mini:hover { opacity: 1; color: var(--accent); }
+
+/* Edit Form Row Styles */
+.edit-row {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.inline-input {
+    background: #18181b;
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+.inline-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.date-input { font-size: 0.75rem; min-width: 120px; }
+.day-display { font-size: 0.65rem; color: var(--accent); display: block; margin-top: 4px; font-weight: bold; }
+
+.save-btn {
+    background: var(--income-color);
+    color: black;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.footer-stats {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.stat-sm {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+.stat-sm.green { background: rgba(34, 197, 94, 0.1); color: var(--income-color); }
+.stat-sm.red { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+.empty-state {
+    padding: 60px 0;
+    text-align: center;
+    color: var(--text-secondary);
+}
+.empty-state svg { font-size: 2rem; opacity: 0.2; margin-bottom: 12px; }
+
+tfoot {
+    background: rgba(255,255,255,0.02);
+    font-weight: 800;
+}
+tfoot td { border-top: 2px solid var(--border-color); padding: 16px !important; }
+.grand-total { color: #fff; font-size: 1rem; }
+.grand-total-setoran { color: var(--setoran-color); font-size: 1rem; }
+
+.floating-input-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    padding: 0 16px;
+    z-index: 100;
+}
+
+.input-wrapper {
+    background: rgba(24, 24, 27, 0.95);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 6px 6px 6px 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+}
+
+.input-wrapper input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 0.95rem;
+    height: 48px;
+    width: 100%;
+}
+
+.send-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--accent-glow);
+    flex-shrink: 0;
+}
+
+.animated-placeholder {
+    position: absolute;
+    left: 20px;
+    pointer-events: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: calc(100% - 100px);
+}
+
+@media (max-width: 768px) {
+    .finance-header { padding: 12px 16px; flex-direction: column; align-items: stretch; }
+    .brand { justify-content: center; }
+    .summary-pills { justify-content: space-between; width: 100%; }
+    
+    .ledger-table th:nth-child(4), .ledger-table td:nth-child(4),
+    .ledger-table th:nth-child(5), .ledger-table td:nth-child(5) { 
+        display: none; /* Hide Price and Qty on mobile to save space */
+    }
+    
+    .floating-input-container { bottom: 16px; }
+    .input-wrapper { padding-left: 16px; }
+}
+
+@media (max-width: 480px) {
+    .name-col { max-width: 80px; }
+    .pill { min-width: 90px; padding: 6px 10px; }
+    .pill .value { font-size: 0.8rem; }
+}
+
+.spin-icon { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
